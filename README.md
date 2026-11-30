@@ -15,3 +15,11 @@
 - useState
 - Top Rated Restaurants filter
 - virtual DOM
+- Reconciliation
+## 4. Connecting with Backend Service
+- useEffect
+- CORS Policy
+- Error Handling
+- Optional Chaining
+- Conditional Rendering
+- Shimmer UI 

@@ -54,3 +54,17 @@
       }
    }
 }
+.error-message{
+    font-size: 16px;
+    color: red;
+}
+.shimmer{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    &__card{
+        width: calc((100% - 64px)/5);
+        background-color: #f0f0f0;
+        height: 350px;
+    }
+}

@@ -8,3 +8,4 @@
 - Restaurant Container
 - Restaurant Card
 - Layout Styles
+- Rendering Mock Data

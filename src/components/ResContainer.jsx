@@ -1,23 +1,15 @@
 import ResCard from "./ResCard"
 
+const resObj = [{}, {}]; // some mock data
+
 const ResContainer = () => {
   return (
     <div className="restaurant-container">
         <section className="restaurant-search"></section>
         <section className="restaurant-cards">
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
-            <ResCard/>
+            {resObj.map((restaurant) => (
+                <ResCard key={restaurant.info.id} restaurantData = {restaurant}/>
+            ))}
         </section>
     </div>
   )

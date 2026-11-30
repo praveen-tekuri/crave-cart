@@ -11,3 +11,7 @@
 - Props
 - Rendering Mock Data
 - Separating the Mock Data
+## 3. Hooks
+- useState
+- Top Rated Restaurants filter
+- virtual DOM

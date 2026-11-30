@@ -14,7 +14,7 @@ export const resObj = [
     "Cafe",
     "Desserts"
     ],
-    "avgRating": 4.2,
+    "avgRating": 3.2,
     "parentId": "630",
     "avgRatingString": "4.2",
     "totalRatingsString": "54K+",

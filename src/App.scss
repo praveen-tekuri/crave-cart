@@ -44,6 +44,7 @@
     display: flex; 
     flex-wrap: wrap;
     gap: 16px;
+    margin: 30px 0 0;
    .restaurant-card{
       width: calc((100% - 64px) / 5); // 4 gaps * 16 = 64px;
       border: 1px solid black;

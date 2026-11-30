@@ -8,4 +8,6 @@
 - Restaurant Container
 - Restaurant Card
 - Layout Styles
+- Props
 - Rendering Mock Data
+- Separating the Mock Data

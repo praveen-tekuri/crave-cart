@@ -1,3 +1,4 @@
+import { CDN_URL } from "../utils/constants";
 
 const ResCard = (props) => {
   const {restaurantData} = props;
@@ -5,7 +6,7 @@ const ResCard = (props) => {
   return (
     <article className="restaurant-card">
         <div className="restaurant-card__image">
-            <img src={"https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy,f_auto,q_auto,w_660/" + cloudinaryImageId} alt={name} />
+            <img src={CDN_URL + cloudinaryImageId} alt={name} />
         </div>
         <div className="restaurant-card__title">
             <h3>{name}</h3>

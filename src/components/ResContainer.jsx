@@ -1,6 +1,5 @@
-import ResCard from "./ResCard"
-
-const resObj = [{}, {}]; // some mock data
+import { resObj } from "../utils/mockData";
+import ResCard from "./ResCard";
 
 const ResContainer = () => {
   return (

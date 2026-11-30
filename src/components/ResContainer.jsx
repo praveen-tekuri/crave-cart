@@ -6,12 +6,21 @@ import Shimmer from "./Shimmer";
 const ResContainer = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);
   const [error, setError] = useState(null);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [copyOfRestaurants, setCopyOfRestaurants] = useState([]);
 
+  // On Button Click, Filter the listOfRestaurants, then UPDATE the state (copyOfRestaurants).
+  const searchRestaurants = () => {
+    const filtered = listOfRestaurants.filter((el) => el.info.name.toLowerCase().includes(searchTerm.toLowerCase()));
+    setCopyOfRestaurants(filtered);
+  }
+ 
   const filterRestaurants = () => {
     const filtered = listOfRestaurants.filter((el) => el.info.avgRating > 4);
-    setListOfRestaurants(filtered);
+    setCopyOfRestaurants(filtered);
   }
   
+  // Connecting with Backend Service
   const fetchRestaurants = async() => {
     setError(null);
     try {
@@ -23,6 +32,7 @@ const ResContainer = () => {
         // Optional Chaining
         const jsonChaining = json?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle?.restaurants;
         setListOfRestaurants(jsonChaining);
+        setCopyOfRestaurants(jsonChaining);
     } catch (error) {
         console.error(error);
         setError(error.message || "Something went wrong while loading restaurants.");
@@ -40,12 +50,17 @@ const ResContainer = () => {
 
   return (
     <div className="restaurant-container">
-        <section className="restaurant-search"></section>
-        <section className="restaurant-topRated">
-            <button onClick={filterRestaurants} className="">Top Rated Restaurants </button>
+        <section className="filters">
+            <div className="restaurant-search">
+                <input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} type="text" placeholder="Search for restaurants..." />
+                <button onClick={searchRestaurants}>Search</button>
+            </div>
+            <div className="restaurant-topRated">
+                <button onClick={filterRestaurants} className="">Top Rated Restaurants </button>
+            </div>
         </section>
         <section className="restaurant-cards">
-            {listOfRestaurants.map((restaurant) => (
+            {copyOfRestaurants.map((restaurant) => (
                 <ResCard key={restaurant.info.id} restaurantData = {restaurant}/>
             ))}
         </section>

@@ -40,6 +40,10 @@
 }
 
 // Restaurant container
+.filters{
+    display: flex;
+    justify-content: space-between;
+}
 .restaurant-cards{
     display: flex; 
     flex-wrap: wrap;

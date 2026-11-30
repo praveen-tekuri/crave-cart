@@ -25,3 +25,7 @@
 - Shimmer UI 
 ## 5. Login Toggle
 - Login Button functionality
+## 6. Search Functionality
+- Binding state variable to input, and updating state using onChange.
+- On Search button click, filter the restaurants(Original), then update the state(a copy).
+- Render a Copy.

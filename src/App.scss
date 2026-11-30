@@ -1,0 +1,55 @@
+*{
+    box-sizing: border-box;
+}
+.app{
+    display: grid;
+    grid-template-areas: 
+    "header"
+    "main"
+    "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100vh;
+}
+.header {
+    grid-area: header; 
+    display: flex; 
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid;
+    height: 80px;
+}
+.main {grid-area: main;}
+.footer{grid-area: footer;}
+
+// header
+.nav{
+    &__list{
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+    }
+    &__item{
+        list-style: none;
+    }
+}
+
+.main{
+    margin: 30px 0 0;
+}
+
+// Restaurant container
+.restaurant-cards{
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 16px;
+   .restaurant-card{
+      width: calc((100% - 64px) / 5); // 4 gaps * 16 = 64px;
+      border: 1px solid black;
+      padding: 10px;
+      &__image img{
+        width: 100%;
+      }
+   }
+}

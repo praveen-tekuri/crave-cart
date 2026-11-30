@@ -1,8 +1,15 @@
-import './App.css'
+import './App.scss'
+import Header from './components/Header'
+import ResContainer from './components/ResContainer'
 
 function App() {
   return (
-    <h1>Hello world</h1>
+    <div className="app">
+      <Header/>
+      <div className="main">
+          <ResContainer/>
+      </div>
+    </div>
   )
 }
 

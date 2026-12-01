@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "react-router-dom";
 
 function Header() {
   const [login, setLogin] = useState("Login");
@@ -9,9 +10,15 @@ function Header() {
         </div>
         <div className="nav">
             <ul className="nav__list">
-                <li className='nav__item'>Home</li>
-                <li className='nav__item'>About us</li>
-                <li className='nav__item'>Contact us</li>
+                <li className='nav__item'>
+                   <Link to="/"> Home </Link> 
+                </li>
+                <li className='nav__item'>
+                   <Link to="/about"> About us </Link> 
+                </li>
+                <li className='nav__item'>
+                   <Link to="/contact"> Contact us </Link> 
+                </li>
                 <li className='nav__item'>Cart</li>
                 <li className='nav__item'>
                     <button onClick={() => login === "login" ? setLogin("logout"): setLogin("login")}>{login}</button>

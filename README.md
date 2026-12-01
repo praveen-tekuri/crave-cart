@@ -29,3 +29,10 @@
 - Binding state variable to input, and updating state using onChange.
 - On Search button click, filter the restaurants(Original), then update the state(a copy).
 - Render a Copy.
+## 7. Routing
+- createBrowserRouter
+- children routes
+- Outlet
+- RouterProvider
+- Link
+- useRouteError

@@ -73,3 +73,16 @@
         height: 350px;
     }
 }
+.resCardMenu{
+    width: 70%;
+    margin: 0 auto;
+    &__image{
+        border: 2px solid #f0f0f0;
+        img{
+            width: 100%;
+        }
+    }
+    &__rating{
+        margin: 15px 0 0;
+    }
+}

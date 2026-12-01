@@ -36,3 +36,5 @@
 - RouterProvider
 - Link
 - useRouteError
+- Dynamic Routing
+    - useParams 

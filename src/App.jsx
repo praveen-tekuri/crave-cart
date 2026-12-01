@@ -5,6 +5,7 @@ import ResContainer from './components/ResContainer'
 import About from './pages/About'
 import Contact from './pages/Contact'
 import Error from './pages/Error'
+import ResCardMenu from './components/ResCardMenu'
 
 const AppLayout = () => {
   return (
@@ -31,6 +32,10 @@ const appRouter = createBrowserRouter([
         {
           path: "/contact",
           element: <Contact/>
+        },
+        {
+          path: "/restaurantMenu/:resId",
+          element: <ResCardMenu/>
         }
     ],
     errorElement: <Error/>

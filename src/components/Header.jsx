@@ -6,7 +6,7 @@ function Header() {
   return (
     <div className='header'>
         <div className="logo">
-            Crave Cart
+            <Link to="/">Crave Cart</Link>
         </div>
         <div className="nav">
             <ul className="nav__list">

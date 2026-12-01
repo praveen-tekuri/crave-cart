@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import ResCard from "./ResCard";
 import { RESTAURANTS_URL } from "../utils/constants";
 import Shimmer from "./Shimmer";
+import { Link } from "react-router-dom";
 
 const ResContainer = () => {
   const [listOfRestaurants, setListOfRestaurants] = useState([]);
@@ -61,7 +62,7 @@ const ResContainer = () => {
         </section>
         <section className="restaurant-cards">
             {copyOfRestaurants.map((restaurant) => (
-                <ResCard key={restaurant.info.id} restaurantData = {restaurant}/>
+                <Link className="restaurant-card" to={`restaurantMenu/${restaurant.info.id}`} key={restaurant.info.id}><ResCard restaurantData = {restaurant}/></Link>
             ))}
         </section>
     </div>

@@ -4,7 +4,7 @@ const ResCard = (props) => {
   const {restaurantData} = props;
   const {cloudinaryImageId, name, avgRating, costForTwo, cuisines, sla, areaName} = restaurantData.info;
   return (
-    <article className="restaurant-card">
+    <article>
         <div className="restaurant-card__image">
             <img src={CDN_URL + cloudinaryImageId} alt={name} />
         </div>

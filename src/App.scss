@@ -9,7 +9,7 @@
     "footer";
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr auto;
-    min-height: 100vh;
+    // min-height: 100vh;
 }
 .header {
     grid-area: header; 
@@ -84,5 +84,15 @@
     }
     &__rating{
         margin: 15px 0 0;
+    }
+}
+.aboutUs{
+    display: flex;
+    justify-content: space-around;
+    height: fit-content;
+    margin: 30px 0 0;
+    & > div{
+        border: 1px solid black;
+        padding: 10px;
     }
 }

@@ -38,3 +38,13 @@
 - useRouteError
 - Dynamic Routing
     - useParams 
+## 8. Class Components
+- extends React.component
+- Constructor(props)
+- super(props)
+- this.state = {}
+- this.setState = ({})
+- render()
+- componentDidMount
+- componentDidUpdate
+- componentWillUnmount

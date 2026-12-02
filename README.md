@@ -48,3 +48,7 @@
 - componentDidMount
 - componentDidUpdate
 - componentWillUnmount
+## 9. Optimizing the app
+- Single Responsibility principle
+- customHooks
+- onlineStatus

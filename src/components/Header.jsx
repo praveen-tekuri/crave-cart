@@ -1,8 +1,10 @@
 import { useState } from "react"
 import { Link } from "react-router-dom";
+import useOnlineStatus from "../utils/useOnlineStatus";
 
 function Header() {
   const [login, setLogin] = useState("Login");
+  const onlineStatus = useOnlineStatus();
   return (
     <div className='header'>
         <div className="logo">
@@ -10,6 +12,7 @@ function Header() {
         </div>
         <div className="nav">
             <ul className="nav__list">
+                <li className='nav__item'>Online Status: {onlineStatus ? "🟢": "🔴"}</li>
                 <li className='nav__item'>
                    <Link to="/"> Home </Link> 
                 </li>

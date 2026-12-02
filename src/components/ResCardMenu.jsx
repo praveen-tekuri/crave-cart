@@ -1,29 +1,12 @@
-import { useEffect, useState } from "react"
-import { RESTAURANTS_MENU_URL } from "../utils/constants"
 import { useParams } from "react-router-dom";
+import useResCardMenuApi from "../utils/useResCardMenuApi";
 
 const ResCardMenu = () => {
-  const [resMenu, setResMenu] = useState(null);
   const {resId} = useParams();
-  console.log(resMenu);
+  const resMenu = useResCardMenuApi(resId);
   
-  const fetchMenu = async() => {
-      try {
-          const resp = await fetch(RESTAURANTS_MENU_URL + resId);
-          console.log(resp);
-          if(!resp.ok){
-              throw new Error(`Failed to fetch the menu, ${resp.status}`)
-          }
-           const json = await resp.json();
-           setResMenu(json.data);
-        } catch (error) {
-            console.error(error);
-        }
-    }
-
-   useEffect(() => {
-      fetchMenu();
-   },[])
+  console.log(resId);
+  console.log(resMenu);
   
    return (
     <div className="resCardMenu">

@@ -6,6 +6,10 @@ import About from './pages/About'
 import Contact from './pages/Contact'
 import Error from './pages/Error'
 import ResCardMenu from './components/ResCardMenu'
+import { lazy, Suspense } from 'react'
+// import Grocery from './features/Grocery'
+
+const Grocery = lazy(() => import('./features/Grocery'));
 
 const AppLayout = () => {
   return (
@@ -36,6 +40,12 @@ const appRouter = createBrowserRouter([
         {
           path: "/restaurantMenu/:resId",
           element: <ResCardMenu/>
+        },
+        {
+          path: "/grocery",
+          element: <Suspense fallback={<h1>Loading...</h1>}> 
+                        <Grocery/> 
+                  </Suspense>
         }
     ],
     errorElement: <Error/>

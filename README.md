@@ -52,3 +52,4 @@
 - Single Responsibility principle
 - customHooks
 - onlineStatus
+- Lazy Loading => Load code on demand

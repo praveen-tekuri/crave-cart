@@ -22,6 +22,9 @@ function Header() {
                 <li className='nav__item'>
                    <Link to="/contact"> Contact us </Link> 
                 </li>
+                <li className='nav__item'>
+                   <Link to="/grocery"> Grocery Store </Link> 
+                </li>
                 <li className='nav__item'>Cart</li>
                 <li className='nav__item'>
                     <button onClick={() => login === "login" ? setLogin("logout"): setLogin("login")}>{login}</button>

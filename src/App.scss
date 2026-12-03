@@ -92,7 +92,6 @@
 .resCardMenu{
     width: 70%;
     margin: 0 auto;
-   
     &__image{
         border: 2px solid black;
         background-color: #f0f0f0;
@@ -102,6 +101,32 @@
     }
     &__rating{
         margin: 15px 0 0;
+    }
+    &__accordion{
+        &--heading{
+            background-color: #f0f0f0;
+            padding: 10px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            h3{
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+        &--content{
+            > div{
+                display: flex;
+                justify-content: space-between;
+                border-bottom: 1px solid #f0f0f0;
+                padding: 5px 0;
+            }
+            button{
+                height: 40px;
+                padding: 10px 20px;
+                cursor: pointer;
+                align-self: center;
+            }
+        }
     }
 }
 .aboutUs{

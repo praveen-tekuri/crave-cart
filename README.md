@@ -60,3 +60,7 @@
 - State lifting
 - Controlled Component
 - Context API
+## 11. Building the Store
+- Redux Toolkit
+- React Redux
+- Cart

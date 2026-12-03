@@ -8,18 +8,23 @@ import Error from './pages/Error'
 import ResCardMenu from './components/ResCardMenu'
 import { lazy, Suspense } from 'react'
 import AppProvider from './context/AppContext'
+import { Provider } from 'react-redux'
+import appStore from './store/appStore'
+import Cart from './pages/Cart'
 // import Grocery from './features/Grocery'
 
 const Grocery = lazy(() => import('./features/Grocery'));
 
 const AppLayout = () => {
   return (
-    <AppProvider>
-      <div className="app">
-          <Header/>
-          <Outlet/>
-      </div>
-    </AppProvider>
+    <Provider store={appStore}>
+      <AppProvider>
+        <div className="app">
+            <Header/>
+            <Outlet/>
+        </div>
+      </AppProvider>
+    </Provider>
   )
 }
 
@@ -49,6 +54,10 @@ const appRouter = createBrowserRouter([
           element: <Suspense fallback={<h1>Loading...</h1>}> 
                         <Grocery/> 
                   </Suspense>
+        },
+        {
+          path: "/cart",
+          element: <Cart/>
         }
     ],
     errorElement: <Error/>

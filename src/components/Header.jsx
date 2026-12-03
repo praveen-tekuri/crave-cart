@@ -2,11 +2,13 @@ import { useState } from "react"
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import { useGlobalAppContext } from "../context/AppContext";
+import { useSelector } from "react-redux";
 
 function Header() {
   const [login, setLogin] = useState("Login");
   const onlineStatus = useOnlineStatus();
   const {theme, handleToggleTheme} = useGlobalAppContext();
+  const cartItems = useSelector((store) => store.cart.items);
   return (
     <div className='header'>
         <div className="logo">
@@ -30,7 +32,9 @@ function Header() {
                 <li className='nav__item'>
                    <button onClick={() => handleToggleTheme(!theme)}>Switch to {theme.at(0).toUpperCase() + theme.slice(1)} theme</button>
                 </li>
-                <li className='nav__item'>Cart</li>
+                <li className='nav__item'>
+                    <Link to="/cart">Cart - ({cartItems.length})</Link>
+                </li>
                 <li className='nav__item'>
                     <button onClick={() => login === "login" ? setLogin("logout"): setLogin("login")}>{login}</button>
                 </li>

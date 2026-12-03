@@ -1,10 +1,12 @@
 import { useState } from "react"
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
+import { useGlobalAppContext } from "../context/AppContext";
 
 function Header() {
   const [login, setLogin] = useState("Login");
   const onlineStatus = useOnlineStatus();
+  const {theme, handleToggleTheme} = useGlobalAppContext();
   return (
     <div className='header'>
         <div className="logo">
@@ -24,6 +26,9 @@ function Header() {
                 </li>
                 <li className='nav__item'>
                    <Link to="/grocery"> Grocery Store </Link> 
+                </li>
+                <li className='nav__item'>
+                   <button onClick={() => handleToggleTheme(!theme)}>Switch to {theme.at(0).toUpperCase() + theme.slice(1)} theme</button>
                 </li>
                 <li className='nav__item'>Cart</li>
                 <li className='nav__item'>

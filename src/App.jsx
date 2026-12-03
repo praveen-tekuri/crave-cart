@@ -7,16 +7,19 @@ import Contact from './pages/Contact'
 import Error from './pages/Error'
 import ResCardMenu from './components/ResCardMenu'
 import { lazy, Suspense } from 'react'
+import AppProvider from './context/AppContext'
 // import Grocery from './features/Grocery'
 
 const Grocery = lazy(() => import('./features/Grocery'));
 
 const AppLayout = () => {
   return (
-    <div className="app">
-        <Header/>
-        <Outlet/>
-    </div>
+    <AppProvider>
+      <div className="app">
+          <Header/>
+          <Outlet/>
+      </div>
+    </AppProvider>
   )
 }
 

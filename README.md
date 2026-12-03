@@ -57,3 +57,5 @@
 - higher order component
 - API Fix
 - Uncontrolled Component
+- State lifting
+- Controlled Component

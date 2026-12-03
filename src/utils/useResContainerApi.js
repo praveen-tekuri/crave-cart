@@ -15,7 +15,7 @@ const useResContainerApi = (url) => {
             }
             const json = await resp.json();
             // Optional Chaining
-            const jsonChaining = json?.data?.cards[4]?.card?.card?.gridElements?.infoWithStyle?.restaurants;
+            const jsonChaining = json?.data?.data?.cards[1]?.card?.card?.gridElements?.infoWithStyle?.restaurants;
             setListOfRestaurants(jsonChaining);
             setCopyOfRestaurants(jsonChaining);
         } catch (error) {

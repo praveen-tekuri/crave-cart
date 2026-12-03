@@ -4,10 +4,6 @@ import { RESTAURANTS_MENU_URL } from "./constants";
 const useResCardMenuApi = (resId) => {
     const [resMenu, setResMenu] = useState(null);
     
-    useEffect(() => {
-        fetchMenu();
-    },[])
-
     const fetchMenu = async() => {
         try{
             const resp = await fetch(RESTAURANTS_MENU_URL + resId);
@@ -20,6 +16,11 @@ const useResCardMenuApi = (resId) => {
             console.error(error.message)
         }
     }
+
+    useEffect(() => {
+        fetchMenu();
+    },[])
+    
     return resMenu;
 }
 

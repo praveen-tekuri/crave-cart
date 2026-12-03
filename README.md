@@ -59,3 +59,4 @@
 - Uncontrolled Component
 - State lifting
 - Controlled Component
+- Context API

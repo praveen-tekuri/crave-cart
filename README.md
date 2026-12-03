@@ -53,3 +53,6 @@
 - customHooks
 - onlineStatus
 - Lazy Loading => Load code on demand
+## 10. Data is the new Oil
+- higher order component
+- 

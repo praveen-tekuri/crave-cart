@@ -5,12 +5,15 @@ import Shimmer from "./Shimmer";
 import { Link } from "react-router-dom";
 import useOnlineStatus from "../utils/useOnlineStatus";
 import useResContainerApi from "../utils/useResContainerAPI";
+import withTopRatedLabel from "../utils/withTopRatedLabel";
 
 const ResContainer = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
   const {listOfRestaurants, copyOfRestaurants, setCopyOfRestaurants, error} = useResContainerApi(RESTAURANTS_URL);
   
+  const RestaurantCardWithTopRating = withTopRatedLabel(ResCard);
+
   // On Button Click, Filter the listOfRestaurants, then UPDATE the state (copyOfRestaurants).
   const searchRestaurants = () => {
     const filtered = listOfRestaurants.filter((el) => el.info.name.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -44,7 +47,11 @@ const ResContainer = () => {
         </section>
         <section className="restaurant-cards">
             {copyOfRestaurants.map((restaurant) => (
-                <Link className="restaurant-card" to={`restaurantMenu/${restaurant.info.id}`} key={restaurant.info.id}><ResCard restaurantData = {restaurant}/></Link>
+                <Link className="restaurant-card" to={`restaurantMenu/${restaurant.info.id}`} key={restaurant.info.id}>
+                  {restaurant.info.avgRating > 4.4 ? 
+                      <RestaurantCardWithTopRating restaurantData = {restaurant}/> : 
+                      <ResCard restaurantData = {restaurant}/>}
+                </Link>
             ))}
         </section>
     </div>

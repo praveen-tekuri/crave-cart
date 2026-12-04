@@ -1,5 +1,5 @@
 
-const ResCategoryContent = ({itemCards, onAdd, onRemove, onDecrement, onIncrement, showCartControls}) => {
+const ResCategoryContent = ({itemCards, onAdd, cartControls}) => {
   
   return (
     <>
@@ -13,12 +13,12 @@ const ResCategoryContent = ({itemCards, onAdd, onRemove, onDecrement, onIncremen
               <p>Price: {(price ?? defaultPrice) / 100}</p>
             </div>
             {onAdd && <button onClick={() => onAdd(content)}>Add</button>}
-            {showCartControls && (
+            {cartControls && (
               <div className="cartSummary__controls">
-                  <button onClick={() => onDecrement(id)} className="decrementCart">➖</button>
+                  <button onClick={() => cartControls.onDecrement(id)} className="decrementCart">➖</button>
                   <p className="quantity">{content.quantity}</p>
-                  <button onClick={() => onIncrement(id)} className="incrementCart">➕</button>
-                  <button className="removeCart" onClick={() => onRemove(id)}>❌</button>
+                  <button onClick={() => cartControls.onIncrement(id)} className="incrementCart">➕</button>
+                  <button className="removeCart" onClick={() => cartControls.onRemove(id)}>❌</button>
               </div>
             )}
           </div>

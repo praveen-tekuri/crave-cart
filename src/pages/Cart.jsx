@@ -26,10 +26,11 @@ const Cart = () => {
                     <div className="cartSummary__items">
                         <ResCategoryContent 
                             itemCards={cartItems} 
-                            onRemove = {handleRemoveItem}
-                            onDecrement = {handleDecrementItem}
-                            onIncrement = {handleIncrementItem}
-                            showCartControls
+                            cartControls={{
+                                onRemove: handleRemoveItem,
+                                onDecrement: handleDecrementItem,
+                                onIncrement: handleIncrementItem,
+                            }}
                             />
                     </div>
                     <div className="cartSummary__totals">

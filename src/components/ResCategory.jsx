@@ -1,6 +1,14 @@
+import { useDispatch } from "react-redux";
 import ResCategoryContent from "./ResCategoryContent"
+import { addToCart } from "../store/cartSlice";
 
 const ResCategory = ({category, showIndex, handleShowIndex}) => {
+  const dispatch = useDispatch();
+  
+  const handleAddItem = (item) => {
+    dispatch(addToCart(item));
+  }
+  
   return (
     <div className="resCardMenu__accordion">
         <div className="resCardMenu__accordion--heading">
@@ -11,7 +19,7 @@ const ResCategory = ({category, showIndex, handleShowIndex}) => {
         </div>
         {showIndex && (
             <div className="resCardMenu__accordion--content">
-                <ResCategoryContent itemCards={category.itemCards}/>
+                <ResCategoryContent itemCards={category.itemCards} onAddButton = {handleAddItem}/>
             </div>
         )}
     </div>

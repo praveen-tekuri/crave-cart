@@ -64,3 +64,6 @@
 - Redux Toolkit
 - React Redux
 - Cart
+- Making ResCategoryContent Cmp loosely coupled to be reused.
+    - Moving the redux logic to parent, so ResCategoryContent behaves independently
+    - Add To Cart button on condition

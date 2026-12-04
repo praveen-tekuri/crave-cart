@@ -1,11 +1,6 @@
-import { useDispatch } from "react-redux";
-import { addToCart } from "../store/cartSlice";
 
-const ResCategoryContent = ({itemCards}) => {
-  const dispatch = useDispatch();
-  const handleAddItem = (item) => {
-    dispatch(addToCart(item));
-  }
+const ResCategoryContent = ({itemCards, onAddButton}) => {
+  
   return (
     <>
        {itemCards.map((content) => {
@@ -17,7 +12,7 @@ const ResCategoryContent = ({itemCards}) => {
               <p>{description}</p>
               <p>Price: {price/100 || defaultPrice/100}</p>
             </div>
-            <button onClick={() => handleAddItem(content)}>Add</button>
+            {onAddButton && <button onClick={() => onAddButton(content)}>Add</button>}
           </div>
         )
        })}

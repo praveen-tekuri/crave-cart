@@ -13,7 +13,7 @@ const Cart = () => {
                 <button onClick={() => dispatch(clearCart())}>Clear Cart</button>
                 <div className="cartSummary">
                     <div className="cartSummary__items">
-                        <ResCategoryContent itemCards={cartItems} />
+                        <ResCategoryContent itemCards={cartItems} showAddButton={false} />
                     </div>
                     <div className="cartSummary__totals">
                         <h3>Totals</h3>

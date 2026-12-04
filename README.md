@@ -67,3 +67,6 @@
 - Making ResCategoryContent Cmp loosely coupled to be reused.
     - Moving the redux logic to parent, so ResCategoryContent behaves independently
     - Add To Cart button on condition
+- Updating price and default price with nullish collision
+    - price/100 || defaultPrice/100 (left is falsy ? returns right value. fails in case of 0 amount)
+    - (price ?? defaultPrice) / 100 (left is null / undefined ? returns right, will consider 0 amount)

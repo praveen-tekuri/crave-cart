@@ -71,3 +71,4 @@
     - price/100 || defaultPrice/100 (left is falsy ? returns right value. fails in case of 0 amount)
     - (price ?? defaultPrice) / 100 (left is null / undefined ? returns right, will consider 0 amount)
 - Removed showAddButton from the Cart Cmp
+- Removing the item from the cart using the remove button

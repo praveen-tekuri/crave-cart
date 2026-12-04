@@ -19,7 +19,7 @@ const ResCategory = ({category, showIndex, handleShowIndex}) => {
         </div>
         {showIndex && (
             <div className="resCardMenu__accordion--content">
-                <ResCategoryContent itemCards={category.itemCards} onAddButton = {handleAddItem}/>
+                <ResCategoryContent itemCards={category.itemCards} onAdd = {handleAddItem}/>
             </div>
         )}
     </div>

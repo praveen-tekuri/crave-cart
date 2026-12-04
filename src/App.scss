@@ -172,7 +172,39 @@
                 justify-content: space-between;
                 border: 1px solid black;
                 padding: 15px;
+                gap: 10px;
                 margin: 0 0 15px 0;
+                > div{
+                    &:nth-child(1){
+                        width: 65%;
+                    }
+                    &:last-child{
+                        flex: 1;
+                    }
+                }
+                
+            }
+            button{
+                background-color: transparent;
+                height: 50px;
+                padding: 10px 20px;
+                margin: 0 1px;
+                cursor: pointer;
+            }
+        }
+        &__controls{
+            display: flex;
+            position: relative;
+            align-items: center;
+            .quantity{
+                padding: 0 15px;
+            }
+            .removeCart{
+                position: absolute;
+                right: -17px;
+                top: -17px;
+                border: 0;
+                font-size: 15px;
             }
         }
         &__totals{

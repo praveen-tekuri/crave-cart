@@ -72,3 +72,4 @@
     - (price ?? defaultPrice) / 100 (left is null / undefined ? returns right, will consider 0 amount)
 - Removed showAddButton from the Cart Cmp
 - Removing the item from the cart using the remove button
+- AddToCart, Increment, Decrement Actions

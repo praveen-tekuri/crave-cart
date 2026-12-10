@@ -21,7 +21,7 @@ const ResContainer = () => {
   }
   
   const filterRestaurants = () => {
-    const filtered = listOfRestaurants.filter((el) => el.info.avgRating > 4);
+    const filtered = listOfRestaurants.filter((el) => el.info.avgRating > 4.4);
     setCopyOfRestaurants(filtered);
   }
   
@@ -38,7 +38,7 @@ const ResContainer = () => {
     <div className="restaurant-container">
         <section className="filters">
             <div className="restaurant-search">
-                <input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} type="text" placeholder="Search for restaurants..." />
+                <input value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} data-testid="searchInput" type="text" placeholder="Search for restaurants..." />
                 <button onClick={searchRestaurants}>Search</button>
             </div>
             <div className="restaurant-topRated">
@@ -47,7 +47,7 @@ const ResContainer = () => {
         </section>
         <section className="restaurant-cards">
             {copyOfRestaurants.map((restaurant) => (
-                <Link className="restaurant-card" to={`restaurantMenu/${restaurant.info.id}`} key={restaurant.info.id}>
+                <Link className="restaurant-card" data-testid="restCard" to={`restaurantMenu/${restaurant.info.id}`} key={restaurant.info.id}>
                   {restaurant.info.avgRating > 4.4 ? 
                       <RestaurantCardWithTopRating restaurantData = {restaurant}/> : 
                       <ResCard restaurantData = {restaurant}/>}

@@ -13,12 +13,14 @@ const FnComponent = () => {
 }
 
 // Form Component
-const FormComponent = () => {
+export const FormComponent = () => {
   const {loggedInUser, setUserName} = useContext(AuthContext);
   return(
     <div>
       <h3>Context API in Form Component</h3>
-      <input value={loggedInUser} onChange={(e) => setUserName(e.target.value)} type="text" />
+      <input value={loggedInUser} onChange={(e) => setUserName(e.target.value)} type="text" placeholder="Name" />
+      <input type="text" placeholder="Message" />
+      <button>Submit</button>
       <p>Start Typing something in the input field, Context value in the FnComponent will be updated, and ClsComponent value stays default</p>
     </div>
   )

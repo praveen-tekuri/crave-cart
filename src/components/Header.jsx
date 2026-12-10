@@ -5,7 +5,7 @@ import { useGlobalAppContext } from "../context/AppContext";
 import { useSelector } from "react-redux";
 
 function Header() {
-  const [login, setLogin] = useState("Login");
+  const [login, setLogin] = useState("login");
   const onlineStatus = useOnlineStatus();
   const {theme, handleToggleTheme} = useGlobalAppContext();
   const cartItems = useSelector((store) => store.cart.items);

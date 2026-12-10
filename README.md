@@ -126,13 +126,17 @@ module.exports = {
 
 ### 4. Load the DOM matchers
 
-Create `jest.setup.js` and import jest-dom:
+Create `jest.setup.js` to import jest-dom and provide the text encoders that React Router expects when it is loaded in Jest's jsdom environment:
 
 ```js
+import { TextDecoder, TextEncoder } from 'node:util'
 import '@testing-library/jest-dom'
+
+globalThis.TextEncoder ??= TextEncoder
+globalThis.TextDecoder ??= TextDecoder
 ```
 
-This adds DOM assertions such as `toBeInTheDocument()` to Jest's `expect`.
+This adds DOM assertions such as `toBeInTheDocument()` to Jest's `expect`. Node's `TextEncoder` and `TextDecoder` implementations fill in the Web APIs missing from jsdom.
 
 ### 5. Add a test command
 

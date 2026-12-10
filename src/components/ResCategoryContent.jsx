@@ -6,7 +6,7 @@ const ResCategoryContent = ({itemCards, onAdd, cartControls}) => {
        {itemCards.map((content) => {
         const {name, description, price, defaultPrice, id} = content.card.info;
         return (
-          <div key={id}>
+          <div key={id} data-testid="foodItems">
             <div>
               <h4>{name}</h4>
               <p>{description}</p>
